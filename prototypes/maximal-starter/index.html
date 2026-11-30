@@ -523,14 +523,14 @@ restore();
 })();
 </script>
 <section class="deep-signal" id="deep-signal" aria-labelledby="deep-signal-title">
- <div class="deep-signal__top"><span>field note 061 / uncharted listening space</span><span id="signal-clock" aria-live="off">signal alive</span></div>
+ <div class="deep-signal__top"><span>field note 061 / uncharted listening space</span><span id="signal-clock" aria-live="off">signal alive</span><button class="secret-vault-open" id="secret-vault-open" type="button" aria-haspopup="dialog">open signal vault · 000/300</button></div>
  <div class="deep-signal__hero">
   <div><p class="deep-signal__eyebrow">a cartography of sound</p><h2 id="deep-signal-title">the <i>deep</i><br>signal.</h2><p class="deep-signal__intro">move through the archive as if it were a place. each point carries a different pressure, color, and distance.</p></div>
   <div class="deep-signal__orbit" aria-hidden="true"><div class="deep-signal__orbit-ring ring-a"></div><div class="deep-signal__orbit-ring ring-b"></div><div class="deep-signal__planet"></div><div class="deep-signal__satellite"></div><span class="orbit-label label-a">unknown / 04</span><span class="orbit-label label-b">listen closely</span></div>
  </div>
  <div class="deep-signal__controls"><label for="signal-intensity">field intensity <output id="signal-intensity-value">68%</output></label><input id="signal-intensity" type="range" min="15" max="100" value="68" aria-describedby="signal-help"><span id="signal-help">adjust the atmosphere. motion pauses when this field leaves view.</span><button id="signal-pulse" type="button">send a pulse <span aria-hidden="true">↗</span></button></div>
  <div class="deep-signal__map" role="group" aria-label="transmission map. choose a point to reveal its archive fragment">
-  <div class="map-grid" aria-hidden="true"></div><span class="map-coord coord-a">41° 08′ / blue room</span><span class="map-coord coord-b">no fixed horizon</span>
+  <canvas id="alien-globe" class="alien-globe" role="application" aria-label="rotating alien-world map with 1,200 locations. use arrow keys to select a location and enter to reveal it" tabindex="0"></canvas><span class="map-count" id="map-count">1,200 loci / mapped</span><span class="map-coord coord-a">41° 08′ / blue room</span><span class="map-coord coord-b">no fixed horizon</span>
   <button class="map-node node-one" type="button" data-title="the glass coast" data-copy="a slow current bends the light into a shape you almost recognize." aria-label="reveal the glass coast fragment"><span></span></button>
   <button class="map-node node-two" type="button" data-title="sleeping receiver" data-copy="a transmission keeps its warmth long after the voice has gone." aria-label="reveal the sleeping receiver fragment"><span></span></button>
   <button class="map-node node-three" type="button" data-title="distant bloom" data-copy="somewhere beyond the noise, a small blue world is turning." aria-label="reveal the distant bloom fragment"><span></span></button>
@@ -538,5 +538,6 @@ restore();
  </div>
  <div class="deep-signal__footer"><span>coordinates are imagined / listening is real</span><a href="#top" aria-label="return to top">return to surface ↑</a></div>
 </section>
+<dialog class="secret-vault" id="secret-vault" aria-labelledby="secret-vault-title"><div class="secret-vault__head"><p>unindexed archive / local discoveries</p><button id="secret-vault-close" type="button" aria-label="close signal vault">close ×</button></div><h2 id="secret-vault-title">the <i>hidden</i> signal.</h2><p class="secret-vault__progress" id="secret-vault-progress" aria-live="polite">0 / 300 signals recovered</p><ol id="secret-vault-list" class="secret-vault__list"></ol><p class="secret-vault__hint">try the word on the page title, tap five times, or explore the map.</p></dialog>
 <script src="maximal-expansion.js" defer></script>
 </body></html>

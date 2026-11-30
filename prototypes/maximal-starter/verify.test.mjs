@@ -198,3 +198,18 @@ test('all ten generated alien worlds have layered motion and reduced-motion hand
   assert.match(expansionCss, /world-ring-precession/);
   assert.match(expansionCss, /prefers-reduced-motion:reduce[\s\S]*?\.world-field \.world-planet[\s\S]*?animation:none!important/);
 });
+
+test('the 3D signal map exposes 1,200 keyboard-selectable coordinates and a 300-entry local secret archive', () => {
+  assert.match(html, /id="alien-globe"[^>]+tabindex="0"/);
+  assert.match(html, /<dialog[^>]+id="secret-vault"[^>]+aria-labelledby=/);
+  assert.match(expansionCss, /\.alien-globe:focus-visible/);
+  assert.match(expansionCss, /\.secret-vault::backdrop/);
+  const expansionScript = readFileSync(new URL('./maximal-expansion.js', import.meta.url), 'utf8');
+  assert.match(expansionScript, /const totalPoints = 1200/);
+  assert.match(expansionScript, /const phraseStarts = \[/);
+  assert.match(expansionScript, /const phraseEnds = \[/);
+  assert.match(expansionScript, /phraseStarts\.flatMap/);
+  assert.match(expansionScript, /ArrowRight/);
+  assert.match(expansionScript, /localStorage\.setItem\(storageKey/);
+  assert.match(expansionScript, /secretOpen\.addEventListener/);
+});
