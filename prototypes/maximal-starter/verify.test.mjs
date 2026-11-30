@@ -9,6 +9,7 @@ const styles = [...html.matchAll(/<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g)].map
 const slugs = ['stnkqlzr', 'summer-two-six-ep', 'from-now-on', 'u-with-me', 'ultimate-lie'];
 const albumFiles = slugs.map(slug => readFileSync(new URL('./albums/' + slug + '.html', import.meta.url), 'utf8'));
 const mysteryPage = readFileSync(new URL('./albums/unreleased.html', import.meta.url), 'utf8');
+const expansionCss = readFileSync(new URL('./maximal-expansion.css', import.meta.url), 'utf8');
 
 test('all homepage scripts parse and the loader boot sequence stays before body', () => {
   assert.equal(scripts.length, 6);
@@ -186,4 +187,14 @@ test('all authored CSS blocks have balanced braces', () => {
   const mysteryCss = [...mysteryPage.matchAll(/<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g)].map(m => m[1]);
   assert.equal(mysteryCss.length, 2);
   assert.equal((mysteryCss[0].match(/\{/g) || []).length, (mysteryCss[0].match(/\}/g) || []).length, 'mystery page');
+});
+
+test('all ten generated alien worlds have layered motion and reduced-motion handling', () => {
+  for (let world = 0; world < 10; world++) {
+    assert.match(expansionCss, new RegExp('html\\[data-world="' + world + '"\\] \.world-field:before'));
+    assert.match(expansionCss, new RegExp('html\\[data-world="' + world + '"\\] \.world-field \.world-planet'));
+  }
+  assert.match(expansionCss, /world-nebula-drift/);
+  assert.match(expansionCss, /world-ring-precession/);
+  assert.match(expansionCss, /prefers-reduced-motion:reduce[\s\S]*?\.world-field \.world-planet[\s\S]*?animation:none!important/);
 });
