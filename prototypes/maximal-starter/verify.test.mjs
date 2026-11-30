@@ -11,7 +11,7 @@ const albumFiles = slugs.map(slug => readFileSync(new URL('./albums/' + slug + '
 const mysteryPage = readFileSync(new URL('./albums/unreleased.html', import.meta.url), 'utf8');
 
 test('all homepage scripts parse and the loader boot sequence stays before body', () => {
-  assert.equal(scripts.length, 5);
+  assert.equal(scripts.length, 6);
   scripts.forEach((source, index) => assert.doesNotThrow(() => new Script(source), 'script ' + (index + 1)));
   assert.match(scripts[0], /document\.documentElement\.classList\.add\('booting'\)/);
   assert.ok(html.indexOf(scripts[0]) < html.indexOf('<body>'));
@@ -158,8 +158,8 @@ test('ten alien-world variants are randomized on every page load and remain them
 test('the main-page drift phrase pool is doubled and the moving word is interactive', () => {
   const match = scripts[3].match(/const phrases=\[([\s\S]*?)\];/);
   assert.ok(match);
-  assert.equal((match[1].match(/'(?:\\.|[^'\\])*'/g) || []).length, 60);
-  assert.match(scripts[3], /count=vw<760\?8:18/);
+  assert.equal((match[1].match(/'(?:\\.|[^'\\])*'/g) || []).length, 120);
+  assert.match(scripts[3], /count=vw<760\?12:30/);
   assert.match(html, /class="move-word">moving<\/span>/);
   assert.match(html, /@keyframes note-twitch/);
   assert.match(html, /\.gap-note \.move-word:hover/);
